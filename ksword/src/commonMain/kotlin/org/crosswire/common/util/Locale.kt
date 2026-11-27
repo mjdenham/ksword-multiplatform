@@ -1286,9 +1286,13 @@ enum class Locale(val iso639_1: String?, val iso639_3: String, val isPopular: Bo
                 if ("hant" in lower) return CHINESE_TRADITIONAL_HANT
                 if ("hans" in lower) return CHINESE_SIMPLIFIED
             }
-            val primary = languageCode.substringBefore('-').substringBefore('_')
+            val primary = languageCode.substringBefore('-').substringBefore('_').let { LANGUAGE_ALIASES[it] ?: it }
             return entries.find { it.iso639_1 == primary || it.iso639_3 == primary } ?: UNKNOWN
         }
+
+        // Codes that devices and module confs still use for a language listed here under another code:
+        // the old Java codes for Indonesian and Hebrew, Filipino, and plain Norwegian.
+        private val LANGUAGE_ALIASES = mapOf("in" to "id", "iw" to "he", "fil" to "tl", "no" to "nb")
 
         /**
          * Set the default locale from a language code and optional region.
