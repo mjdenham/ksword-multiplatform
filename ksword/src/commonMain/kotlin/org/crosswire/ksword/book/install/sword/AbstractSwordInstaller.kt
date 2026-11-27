@@ -62,13 +62,20 @@ abstract class AbstractSwordInstaller(val installerUrls: InstallerUrls) : Instal
         install(book.initials)
     }
 
+    /**
+     * Downloads and installs the book, replacing any installed copy. The old copy is only
+     * deleted once the download has succeeded, so a failed download leaves it in place.
+     */
     suspend fun install(bookInitials: String) = withContext(Dispatchers.IO) {
         val url = getDownloadUrl(bookInitials)
         val zipFile = getZipFile(bookInitials)
         try {
-            if (WebResource().download(url, zipFile)) {
-                install(zipFile)
+            if (!WebResource().download(url, zipFile)) throw BookException("Empty response from $url")
+            // Unpacking overwrites files but never removes them, so clear the old copy first.
+            Books.getBook(bookInitials)?.let { installed ->
+                (installed.bookMetaData as? SwordBookMetaData)?.driver?.delete(installed)
             }
+            install(zipFile)
         } finally {
             FileSystem.SYSTEM.delete(zipFile)
         }
