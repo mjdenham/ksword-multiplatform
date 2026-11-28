@@ -71,6 +71,23 @@ class VersificationConverterTest {
     }
 
     @Test
+    fun rangeEndingOnASplitVerseRunsToItsLastPart() {
+        // Synodal Ps.49.1 holds the title and first verse, which are KJV Ps.50.0 and Ps.50.1
+        val verse = Verse(synodal, BibleBook.PS, 49, 1)
+        val converted = VersificationConverter.convertOrNull(VerseRange(synodal, verse, verse), kjv)
+        assertEquals("Ps.50.0-Ps.50.1", converted?.let { "${it.start.getOsisID()}-${it.end.getOsisID()}" })
+    }
+
+    @Test
+    fun splitPartsThatAreNotConsecutiveAreNotJoined() {
+        // KJV Ps.12.6 maps to Synodal Ps.11.7 and Ps.12.6, eight verses apart
+        val verse = Verse(kjv, BibleBook.PS, 12, 6)
+        assertEquals(listOf("Ps.11.7", "Ps.12.6"), VersificationConverter.convertAll(verse, synodal).map { it.getOsisID() })
+        val converted = VersificationConverter.convertOrNull(VerseRange(kjv, verse, verse), synodal)
+        assertEquals("Ps.11.7-Ps.11.7", converted?.let { "${it.start.getOsisID()}-${it.end.getOsisID()}" })
+    }
+
+    @Test
     fun unmappableRangeIsNull() {
         val mt = Versifications.getVersification("MT")
         val range = VerseRange(kjv, Verse(kjv, BibleBook.JOHN, 3, 16), Verse(kjv, BibleBook.JOHN, 3, 17))

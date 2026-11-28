@@ -52,10 +52,17 @@ object VersificationConverter {
      * Strict, endpoint-only range conversion: null if either endpoint is unmappable.
      * Interior verses are not converted individually, so a range crossing a splice point
      * may be approximate — an accepted inaccuracy for range-level uses such as bookmarks.
+     *
+     * When the end verse is split into consecutive verses the range runs to the last of them, so
+     * Synodal Ps.49.1 becomes KJV Ps.50.0-Ps.50.1 (title and verse), not the title alone.
+     * Counterparts that are not consecutive (KJV Ps.12.6 is Synodal Ps.11.7 and Ps.12.6) are
+     * not joined, as the verses between them do not belong to the range.
      */
     fun convertOrNull(range: VerseRange, target: Versification): VerseRange? {
         val start = convertOrNull(range.start, target) ?: return null
-        val end = convertOrNull(range.end, target) ?: return null
+        val ends = convertAll(range.end, target)
+        if (ends.isEmpty()) return null
+        val end = ends.withIndex().takeWhile { (index, verse) -> verse.ordinal == ends[0].ordinal + index }.last().value
         // Crossed endpoints mean the mapping relocated one of them (e.g. Synodal moves
         // Rom 16:25-27 to Rom 14): the range is not representable in the target.
         if (start.ordinal > end.ordinal) return null
