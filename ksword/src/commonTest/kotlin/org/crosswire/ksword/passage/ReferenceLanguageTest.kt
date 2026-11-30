@@ -23,6 +23,20 @@ class ReferenceLanguageTest {
         else -> Locale.setDefaultLocale(language, null)
     }
 
+    /** Speech names a reference in the document's language, whatever the reader's phone is set to. */
+    @Test
+    fun aNameCanBeAskedForInALanguageOtherThanTheReaders() {
+        readerSpeaks("es")
+        val rom = Verse(v11n, BibleBook.ROM, 3, 18)
+        val range = VerseRange(v11n, rom, Verse(v11n, BibleBook.ROM, 3, 20))
+        val twoBooks = VerseRange(v11n, Verse(v11n, BibleBook.MAL, 4, 6), Verse(v11n, BibleBook.MATT, 1, 1))
+
+        assertEquals("Romanos 3:18", rom.getName())
+        assertEquals("Romans 3:18", rom.getName(Locale.ENGLISH))
+        assertEquals("Romans 3:18-20", range.getName(Locale.ENGLISH))
+        assertEquals("Malachi 4:6-Matthew 1:1", twoBooks.getName(Locale.ENGLISH))
+    }
+
     @Test
     fun tskAbbreviationsReadAsEnglishAreTheSameBookForEveryReader() {
         readerSpeaks("en")

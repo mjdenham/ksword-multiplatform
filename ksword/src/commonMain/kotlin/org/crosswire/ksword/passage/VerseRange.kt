@@ -19,6 +19,9 @@
  */
 package org.crosswire.ksword.passage
 
+import org.crosswire.common.util.Locale
+import org.crosswire.ksword.versification.BibleBook
+import org.crosswire.ksword.versification.BibleNames
 import org.crosswire.ksword.versification.Versification
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.Transient
@@ -129,6 +132,9 @@ class VerseRange : VerseKey<VerseRange?> {
     override fun getName(): String {
         return getName(null)
     }
+
+    /** The name with its books in [language], for text that must not follow the reader's own language, such as speech. */
+    fun getName(language: Locale): String = doGetName(null, language)
 
     /* (non-Javadoc)
      * @see org.crosswire.ksword.passage.Key#getName(org.crosswire.ksword.passage.Key)
@@ -502,7 +508,9 @@ class VerseRange : VerseKey<VerseRange?> {
     fun rangeIterator(restrict: RestrictionType): Iterator<VerseRange> =
         AbstractPassage.VerseRangeIterator(getVersification(), iterator(), restrict)
 
-    private fun doGetName(base: Key?): String {
+    private fun doGetName(base: Key?, language: Locale? = null): String {
+        fun bookName(book: BibleBook) = BibleNames.instance().getPreferredName(book, language)
+
         // Cache these we're going to be using them a lot.
         val startBook = start.book
         val startChapter = start.chapter
@@ -518,27 +526,23 @@ class VerseRange : VerseKey<VerseRange?> {
                 // Just report the name of the book, we don't need to worry
                 // about the base since we start at the start of a book,
                 // and should have been recently normalized()
-                return v11n.getPreferredName(startBook) + RANGE_PREF_DELIM + v11n.getPreferredName(
-                    endBook
-                )
+                return bookName(startBook) + RANGE_PREF_DELIM + bookName(endBook)
             }
 
             // If this range is exactly a whole chapter
             if (isWholeChapters) {
                 // Just report book and chapter names
-                return (v11n.getPreferredName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM
-                        + v11n.getPreferredName(endBook) + Verse.VERSE_PREF_DELIM1 + endChapter)
+                return (bookName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM
+                        + bookName(endBook) + Verse.VERSE_PREF_DELIM1 + endChapter)
             }
 
             if (v11n.isChapterIntro(start)) {
-                return v11n.getPreferredName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM + end.getName(
-                    base
-                )
+                return bookName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM + end.getName(base, language)
             }
             if (v11n.isBookIntro(start)) {
-                return v11n.getPreferredName(startBook) + RANGE_PREF_DELIM + end.getName(base)
+                return bookName(startBook) + RANGE_PREF_DELIM + end.getName(base, language)
             }
-            return start.getName(base) + RANGE_PREF_DELIM + end.getName(base)
+            return start.getName(base, language) + RANGE_PREF_DELIM + end.getName(base, language)
         }
 
         // This range is exactly a whole book
@@ -547,7 +551,7 @@ class VerseRange : VerseKey<VerseRange?> {
             // the
             // base since we start at the start of a book, and should have been
             // recently normalized()
-            return v11n.getPreferredName(startBook)
+            return bookName(startBook)
         }
 
         // If this is 2 separate chapters
@@ -555,25 +559,25 @@ class VerseRange : VerseKey<VerseRange?> {
             // If this range is a whole number of chapters
             if (isWholeChapters) {
                 // Just report the name of the book and the chapters
-                return v11n.getPreferredName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM + endChapter
+                return bookName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter + RANGE_PREF_DELIM + endChapter
             }
 
-            return start.getName(base) + RANGE_PREF_DELIM + endChapter + Verse.VERSE_PREF_DELIM2 + endVerse
+            return start.getName(base, language) + RANGE_PREF_DELIM + endChapter + Verse.VERSE_PREF_DELIM2 + endVerse
         }
 
         // If this range is exactly a whole chapter
         if (isWholeChapter) {
             // Just report the name of the book and the chapter
-            return v11n.getPreferredName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter
+            return bookName(startBook) + Verse.VERSE_PREF_DELIM1 + startChapter
         }
 
         // If this is 2 separate verses
         if (startVerse != endVerse) {
-            return start.getName(base) + RANGE_PREF_DELIM + endVerse
+            return start.getName(base, language) + RANGE_PREF_DELIM + endVerse
         }
 
         // The range is a single verse
-        return start.getName(base)
+        return start.getName(base, language)
     }
 
     /**

@@ -33,6 +33,10 @@ class BibleNames private constructor() {
         return getLocalizedBibleNames().getPreferredName(book)
     }
 
+    /** As [getPreferredName], in [language] when one is given. */
+    fun getPreferredName(book: BibleBook, language: Locale?): String =
+        if (language == null) getPreferredName(book) else getPreferredNameInLocale(book, language)
+
     /**
      * Get the preferred name of a book in specified locale. Altered by the case setting (see
      * setBookCase() and isFullBookName())
@@ -54,6 +58,11 @@ class BibleNames private constructor() {
      */
     fun getLongName(book: BibleBook): String {
         return getLocalizedBibleNames().getLongName(book)
+    }
+
+    /** The full name of a book (e.g. "Genesis") in [locale]. */
+    fun getLongNameInLocale(book: BibleBook, locale: Locale): String {
+        return getBibleNamesForLocale(locale).getLongName(book)
     }
 
     /**

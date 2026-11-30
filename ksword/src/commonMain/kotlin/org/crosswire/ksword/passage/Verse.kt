@@ -19,6 +19,7 @@
  */
 package org.crosswire.ksword.passage
 
+import org.crosswire.common.util.Locale
 import org.crosswire.ksword.versification.BibleBook
 import org.crosswire.ksword.versification.BibleNames
 import org.crosswire.ksword.versification.Versification
@@ -178,6 +179,12 @@ class Verse : VerseKey<Verse> {
         return getName(null)
     }
 
+    /** The name with the book in [language], for text that must not follow the reader's own language, such as speech. */
+    fun getName(language: Locale): String = doGetName(null, language)
+
+    internal fun getName(base: Key?, language: Locale?): String =
+        if (language == null) getName(base) else doGetName(base as? Verse, language)
+
     /* (non-Javadoc)
      * @see org.crosswire.ksword.passage.Key#getName(org.crosswire.ksword.passage.Key)
      */
@@ -324,12 +331,12 @@ class Verse : VerseKey<Verse> {
      * the context or null if there is none
      * @return the verse representation
      */
-    private fun doGetName(verseBase: Verse?): String {
+    private fun doGetName(verseBase: Verse?, language: Locale? = null): String {
         val buf: StringBuilder = StringBuilder()
         // To cope with thing like Jude 2...
         if (book.isShortBook) {
             if (verseBase == null || verseBase.book !== book) {
-                buf.append(BibleNames.instance().getPreferredName(book))
+                buf.append(BibleNames.instance().getPreferredName(book, language))
                 buf.append(VERSE_PREF_DELIM1)
                 buf.append(verse)
                 return buf.toString()
@@ -339,7 +346,7 @@ class Verse : VerseKey<Verse> {
         }
 
         if (verseBase == null || verseBase.book !== book) {
-            buf.append(BibleNames.instance().getPreferredName(book))
+            buf.append(BibleNames.instance().getPreferredName(book, language))
             buf.append(VERSE_PREF_DELIM1)
             buf.append(chapter)
             if (verse != 0) {
