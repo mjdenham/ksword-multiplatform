@@ -337,12 +337,14 @@ class Verse : VerseKey<Verse> {
         if (book.isShortBook) {
             if (verseBase == null || verseBase.book !== book) {
                 buf.append(BibleNames.instance().getPreferredName(book, language))
-                buf.append(VERSE_PREF_DELIM1)
-                buf.append(verse)
+                if (verse != 0) {
+                    buf.append(VERSE_PREF_DELIM1)
+                    buf.append(verse)
+                }
                 return buf.toString()
             }
 
-            return verse.toString()
+            return if (verse != 0) verse.toString() else ""
         }
 
         if (verseBase == null || verseBase.book !== book) {
