@@ -43,11 +43,4 @@ open class NoSuchKeyException : Exception {
      * The nested Exception
      */
     constructor(msg: String, ex: Throwable?) : super(msg, ex)
-
-    companion object {
-        /**
-         * Serialization ID
-         */
-        private const val serialVersionUID = 3257288032582185777L
-    }
 }

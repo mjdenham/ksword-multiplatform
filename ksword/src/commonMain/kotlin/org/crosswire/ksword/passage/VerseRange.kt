@@ -73,16 +73,10 @@ class VerseRange : VerseKey<VerseRange?> {
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#getVersification()
-     */
     override fun getVersification(): Versification {
         return v11n
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#reversify(org.crosswire.ksword.versification.Versification)
-     */
     fun reversify(newVersification: Versification): VerseRange? {
         if (v11n == newVersification) {
             return this
@@ -92,16 +86,10 @@ class VerseRange : VerseKey<VerseRange?> {
         return VerseRange(newVersification, newStart, newEnd)
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#isWhole()
-     */
     override fun isWhole(): Boolean {
         return start.isWhole() && end.isWhole()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#getWhole()
-     */
     override fun getWhole(): VerseRange {
         if (isWhole()) {
             return this
@@ -126,9 +114,6 @@ class VerseRange : VerseKey<VerseRange?> {
         verseCount = calcVerseCount()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getName()
-     */
     override fun getName(): String {
         return getName(null)
     }
@@ -136,9 +121,6 @@ class VerseRange : VerseKey<VerseRange?> {
     /** The name with its books in [language], for text that must not follow the reader's own language, such as speech. */
     fun getName(language: Locale): String = doGetName(null, language)
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getName(org.crosswire.ksword.passage.Key)
-     */
     override fun getName(base: Key?): String {
         if (PassageUtil.isPersistentNaming && originalName != null) {
             return originalName!!
@@ -153,16 +135,10 @@ class VerseRange : VerseKey<VerseRange?> {
         return rangeName
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getRootName()
-     */
     override fun getRootName(): String {
         return start.getRootName()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getOsisRef()
-     */
     override fun getOsisRef(): String {
         val startBook = start.book
         val endBook = end.book
@@ -254,9 +230,6 @@ class VerseRange : VerseKey<VerseRange?> {
         return start.getOsisRef()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getOsisID()
-     */
     override fun getOsisID(): String {
         // This range is exactly a whole book
 
@@ -333,9 +306,6 @@ class VerseRange : VerseKey<VerseRange?> {
         return 31 * result + v11n.hashCode()
     }
 
-    /* (non-Javadoc)
-     * @see java.lang.Comparable#compareTo(java.lang.Object)
-     */
     override fun compareTo(other: Key): Int {
         val that = other as VerseRange
 
@@ -431,9 +401,6 @@ class VerseRange : VerseKey<VerseRange?> {
         return v11n.distance(start, that.start) >= 0 && v11n.distance(that.end, end) >= 0
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#contains(org.crosswire.ksword.passage.Key)
-     */
     override fun contains(key: Key): Boolean {
         if (key is VerseRange) {
             return contains(key)
@@ -608,79 +575,22 @@ class VerseRange : VerseKey<VerseRange?> {
 //        assert(verseCount == calcVerseCount()) { "start=$start, end=$end, verseCount=$verseCount" }
     }
 
-    /**
-     * Write out the object to the given ObjectOutputStream
-     *
-     * @param out
-     * The stream to write our state to
-     * @throws IOException
-     * If the write fails
-     * @serialData Write the ordinal number of this verse
-     */
-//    private fun writeObject(out: java.io.ObjectOutputStream) {
-//        out.defaultWriteObject()
-//
-//        // Ignore the original name. Is this wise?
-//        // I am expecting that people are not that fussed about it and
-//        // it could make everything far more verbose
-//    }
-//
-//    /**
-//     * Write out the object to the given ObjectOutputStream
-//     *
-//     * @param in
-//     * The stream to read our state from
-//     * @throws IOException
-//     * If the write fails
-//     * @throws ClassNotFoundException
-//     * If the read data is incorrect
-//     * @serialData Write the ordinal number of this verse
-//     */
-//    @Throws(java.io.IOException::class, java.lang.ClassNotFoundException::class)
-//    private fun readObject(`in`: java.io.ObjectInputStream) {
-//        `in`.defaultReadObject()
-//
-//        end = calcEnd()
-//        shaper = NumberShaper()
-//
-//        verifyData()
-//
-//        // We are ignoring the originalName and parent.
-//    }
-
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#canHaveChildren()
-     */
     override fun canHaveChildren(): Boolean {
         return false
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getChildCount()
-     */
     override fun getChildCount(): Int {
         return 0
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getCardinality()
-     */
     override fun getCardinality(): Int {
         return verseCount
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#isEmpty()
-     */
     override fun isEmpty(): Boolean {
         return verseCount == 0
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see org.crosswire.ksword.passage.Key#iterator()
-     */
     override fun iterator(): Iterator<Key> = iterator {
         val v11n = getVersification()
         var verse: Verse = start
@@ -690,50 +600,29 @@ class VerseRange : VerseKey<VerseRange?> {
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#addAll(org.crosswire.ksword.passage.Key)
-     */
     override fun addAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#removeAll(org.crosswire.ksword.passage.Key)
-     */
     override fun removeAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#retainAll(org.crosswire.ksword.passage.Key)
-     */
     override fun retainAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#clear()
-     */
     override fun clear() {
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#get(int)
-     */
     override fun get(index: Int): Key? {
         return null
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#indexOf(org.crosswire.ksword.passage.Key)
-     */
     override fun indexOf(that: Key): Int {
         return -1
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#blur(int, org.crosswire.ksword.passage.RestrictionType)
-     */
 //    fun blur(by: Int, restrict: RestrictionType) {
 //        val newRange: VerseRange = restrict.blur(v11n, this, by, by)
 //        start = newRange.start
@@ -777,9 +666,6 @@ class VerseRange : VerseKey<VerseRange?> {
 //    @Transient
 //    private var shaper: NumberShaper
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getParent()
-     */
     /**
      * Set a parent Key. This allows us to follow the Key interface more
      * closely, although the concept of a parent for a verse is fairly alien.

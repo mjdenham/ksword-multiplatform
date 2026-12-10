@@ -125,9 +125,6 @@ abstract class AbstractPassage protected constructor(
         return retcode.toString()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getName(org.crosswire.ksword.passage.Key)
-     */
     override fun getName(base: Key?): String {
         return getName()
     }
@@ -283,9 +280,6 @@ abstract class AbstractPassage protected constructor(
         return retcode as Verse?
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#getRangeAt(int, org.crosswire.ksword.passage.RestrictionType)
-     */
     override fun getRangeAt(offset: Int, restrict: RestrictionType): VerseRange? {
         val it = rangeIterator(restrict)
         var retcode: Any? = null
@@ -307,16 +301,10 @@ abstract class AbstractPassage protected constructor(
         return retcode as VerseRange?
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#rangeIterator(org.crosswire.ksword.passage.RestrictionType)
-     */
 //    fun rangeIterator(restrict: RestrictionType): Iterator<VerseRange> {
 //        return VerseRangeIterator(versification, iterator(), restrict)
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#containsAll(org.crosswire.ksword.passage.Passage)
-     */
 //    fun containsAll(that: Passage): Boolean {
 //        if (that is RangedPassage) {
 //            var iter: Iterator<VerseRange?>? = null
@@ -339,9 +327,6 @@ abstract class AbstractPassage protected constructor(
 //        return true
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#trimVerses(int)
-     */
 //    fun trimVerses(count: Int): Passage? {
 //        optimizeWrites()
 //        raiseNormalizeProtection()
@@ -370,9 +355,6 @@ abstract class AbstractPassage protected constructor(
 //        return null
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#trimRanges(int, org.crosswire.ksword.passage.RestrictionType)
-     */
 //    fun trimRanges(count: Int, restrict: RestrictionType): Passage? {
 //        optimizeWrites()
 //        raiseNormalizeProtection()
@@ -404,10 +386,7 @@ abstract class AbstractPassage protected constructor(
 //        return null
 //    }
 
-    /* Now supports adding keys from different versifications.
-     * (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#addAll(org.crosswire.ksword.passage.Key)
-     */
+    // Now supports adding keys from different versifications.
     override fun addAll(key: Key) {
         //check for key empty. This avoids the AIOBounds with that.getVerseAt, during event firing
         if (key.isEmpty()) {
@@ -448,9 +427,6 @@ abstract class AbstractPassage protected constructor(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#removeAll(org.crosswire.ksword.passage.Key)
-     */
     override fun removeAll(key: Key) {
         optimizeWrites()
         raiseEventSuppresion()
@@ -490,9 +466,6 @@ abstract class AbstractPassage protected constructor(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#retainAll(org.crosswire.ksword.passage.Key)
-     */
     override fun retainAll(key: Key) {
         optimizeWrites()
         raiseEventSuppresion()
@@ -511,9 +484,6 @@ abstract class AbstractPassage protected constructor(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#clear()
-     */
     override fun clear() {
         optimizeWrites()
         raiseNormalizeProtection()
@@ -525,9 +495,6 @@ abstract class AbstractPassage protected constructor(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#blur(int, org.crosswire.ksword.passage.RestrictionType)
-     */
 //    fun blur(verses: Int, restrict: RestrictionType) {
 //        optimizeWrites()
 //        raiseEventSuppresion()
@@ -547,9 +514,6 @@ abstract class AbstractPassage protected constructor(
 //        }
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#writeDescription(java.io.Writer)
-     */
 //    @Throws(java.io.IOException::class)
 //    fun writeDescription(out: java.io.Writer?) {
 //        val bout: java.io.BufferedWriter = java.io.BufferedWriter(out)
@@ -601,9 +565,6 @@ abstract class AbstractPassage protected constructor(
 //        }
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#optimizeReads()
-     */
     override fun optimizeReads() {
     }
 
@@ -613,9 +574,6 @@ abstract class AbstractPassage protected constructor(
     protected fun optimizeWrites() {
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#addPassageListener(org.crosswire.ksword.passage.PassageListener)
-     */
 //    fun addPassageListener(li: PassageListener) {
 //        synchronized(listeners) {
 //            listeners.add(li)
@@ -631,9 +589,6 @@ abstract class AbstractPassage protected constructor(
 //        }
 //    }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#contains(org.crosswire.ksword.passage.Key)
-     */
     override fun contains(key: Key): Boolean {
         val ref: Passage = KeyUtil.getPassage(key)
         return containsAll(ref)
@@ -641,9 +596,6 @@ abstract class AbstractPassage protected constructor(
 
     override fun getCardinality(): Int = countVerses()
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#indexOf(org.crosswire.ksword.passage.Key)
-     */
     override fun indexOf(that: Key): Int {
         var index = 0
         for (key in this) {
@@ -657,18 +609,12 @@ abstract class AbstractPassage protected constructor(
         return -1
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#canHaveChildren()
-     */
     override fun canHaveChildren(): Boolean {
         return false
     }
 
     override fun getChildCount(): Int = 0
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#get(int)
-     */
     override fun get(index: Int): Key? {
         return getVerseAt(index)
     }
@@ -932,16 +878,10 @@ abstract class AbstractPassage protected constructor(
          */
         private val it: Iterator<Key>, restrict: RestrictionType
     ) : Iterator<VerseRange> {
-        /* (non-Javadoc)
-         * @see java.util.Iterator#hasNext()
-         */
         override fun hasNext(): Boolean {
             return nextRange != null
         }
 
-        /* (non-Javadoc)
-         * @see java.util.Iterator#next()
-         */
         override fun next(): VerseRange {
             val retcode = nextRange ?: throw NoSuchElementException()
 
@@ -1013,165 +953,6 @@ abstract class AbstractPassage protected constructor(
         }
     }
 
-    /**
-     * Write out the object to the given ObjectOutputStream. There are 3 ways of
-     * doing this - according to the 3 implementations of Passage.
-     *
-     *  * Distinct: If we write out a list if verse ordinals then the space
-     * used is 4 bytes per verse.
-     *  * Bitwise: If we write out a bitmap then the space used is something
-     * like 31104/8 = 4k bytes.
-     *  * Ranged: The we write a list of start/end pairs then the space used is
-     * 8 bytes per range.
-     *
-     * Since we can take our time about this section, we calculate the optimal
-     * storage method before we do the saving. If some methods come out equal
-     * first then bitwise is preferred, then distinct, then ranged, because I
-     * imagine that for speed of deserialization this is the sensible order.
-     * I've not tested it though.
-     *
-     * @param out
-     * The stream to write our state to
-     * @throws IOException
-     * if the read fails
-     */
-//    protected fun writeObjectSupport(out: java.io.ObjectOutputStream) {
-//        // Save off the versification by name
-//        out.writeUTF(v11n.name)
-//
-//        // the size in bits of teach storage method
-//        val bitwiseSize: Int = v11n.maximumOrdinal()
-//        val rangedSize = 8 * countRanges(RestrictionType.NONE)
-//        val distinctSize = 4 * countVerses()
-//
-//        // if bitwise is equal smallest
-//        if (bitwiseSize <= rangedSize && bitwiseSize <= distinctSize) {
-//            out.writeInt(BITWISE)
-//
-//            val store: java.util.BitSet = java.util.BitSet(bitwiseSize)
-//            val iter: Iterator<Key> = iterator()
-//            while (iter.hasNext()) {
-//                val verse = iter.next() as Verse
-//                store.set(verse.ordinal)
-//            }
-//
-//            out.writeObject(store)
-//        } else if (distinctSize <= rangedSize) {
-//            // if distinct is not bigger than ranged
-//            // write the Passage type and the number of verses
-//            out.writeInt(DISTINCT)
-//            out.writeInt(countVerses())
-//
-//            // write the verse ordinals in a loop
-//            for (aKey in this) {
-//                val verse = aKey as Verse
-//                out.writeInt(verse.ordinal)
-//            }
-//        } else {
-//            // otherwise use ranges
-//            // write the Passage type and the number of ranges
-//            out.writeInt(RANGED)
-//            out.writeInt(countRanges(RestrictionType.NONE))
-//
-//            // write the verse ordinals in a loop
-//            val it = rangeIterator(RestrictionType.NONE)
-//            while (it.hasNext()) {
-//                val range = it.next()
-//                out.writeInt(range.start.ordinal)
-//                out.writeInt(range.getCardinality())
-//            }
-//        }
-//
-//        // Ignore the original name. Is this wise?
-//        // I am expecting that people are not that fussed about it and
-//        // it could make everything far more verbose
-//    }
-//
-//    /**
-//     * Serialization support.
-//     *
-//     * @param is
-//     * @throws IOException
-//     * @throws ClassNotFoundException
-//     */
-//    @Throws(java.io.IOException::class, java.lang.ClassNotFoundException::class)
-//    private fun readObject(`is`: java.io.ObjectInputStream) {
-//        listeners = java.util.ArrayList<PassageListener>()
-//        originalName = null
-//        parent = null
-//        skipNormalization = 0
-//        suppressEvents = 0
-//
-//        `is`.defaultReadObject()
-//    }
-//
-//    /**
-//     * Write out the object to the given ObjectOutputStream
-//     *
-//     * @param is
-//     * The stream to read our state from
-//     * @throws IOException
-//     * if the read fails
-//     * @throws ClassNotFoundException
-//     * If the read data is incorrect
-//     */
-//    @Throws(java.io.IOException::class, java.lang.ClassNotFoundException::class)
-//    protected fun readObjectSupport(`is`: java.io.ObjectInputStream) {
-//        raiseEventSuppresion()
-//        raiseNormalizeProtection()
-//
-//        // Read the versification by name
-//        val v11nName: String = `is`.readUTF()
-//        v11n = Versifications.getVersification(v11nName)
-//
-//        val type: Int = `is`.readInt()
-//        when (type) {
-//            BITWISE -> {
-//                val store: java.util.BitSet = `is`.readObject() as java.util.BitSet
-//                var i = 0
-//                while (i < v11n.maximumOrdinal()) {
-//                    if (store.get(i)) {
-//                        add(v11n.decodeOrdinal(i))
-//                    }
-//                    i++
-//                }
-//            }
-//
-//            DISTINCT -> {
-//                val verses: Int = `is`.readInt()
-//                var i = 0
-//                while (i < verses) {
-//                    val ord: Int = `is`.readInt()
-//                    add(v11n.decodeOrdinal(ord))
-//                    i++
-//                }
-//            }
-//
-//            RANGED -> {
-//                val ranges: Int = `is`.readInt()
-//                var i = 0
-//                while (i < ranges) {
-//                    val ord: Int = `is`.readInt()
-//                    val count: Int = `is`.readInt()
-//                    add(RestrictionType.NONE.toRange(versification, v11n.decodeOrdinal(ord), count))
-//                    i++
-//                }
-//            }
-//
-//            else -> throw java.lang.ClassCastException(JSOtherMsg.lookupText("Can only use Verses and VerseRanges in this Collection"))
-//        }
-//        // We are ignoring the originalName. It was set to null in the
-//        // default ctor so I will ignore it here.
-//
-//        // We don't bother to call fireContentsChanged(...) because
-//        // nothing can have registered at this point
-//        lowerEventSuppressionAndTest()
-//        lowerNormalizeProtection()
-//    }
-
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getParent()
-     */
     /**
      * Set a parent Key. This allows us to follow the Key interface more
      * closely, although the concept of a parent for a verse is fairly alien.
@@ -1295,10 +1076,5 @@ abstract class AbstractPassage protected constructor(
          * What characters should we use to separate VerseRanges in a Passage
          */
         const val REF_OSIS_DELIM: String = " "
-
-        /**
-         * Serialization ID
-         */
-        private const val serialVersionUID = -5931560451407396276L
     }
 }

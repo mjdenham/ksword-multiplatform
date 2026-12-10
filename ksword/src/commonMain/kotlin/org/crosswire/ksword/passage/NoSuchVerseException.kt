@@ -45,11 +45,4 @@ class NoSuchVerseException : NoSuchKeyException {
      * The nested Exception
      */
     constructor(msg: String?, ex: Throwable?) : super(msg!!, ex)
-
-    companion object {
-        /**
-         * Serialization ID
-         */
-        private const val serialVersionUID = 3257572797638129463L
-    }
 }

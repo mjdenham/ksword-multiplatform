@@ -55,9 +55,6 @@ internal enum class BlockType
      */
     BLOCK_VERSE("VERSE", 'v');
 
-    /* (non-Javadoc)
-     * @see java.lang.Enum#toString()
-     */
     override fun toString(): String {
         return name
     }

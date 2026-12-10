@@ -53,37 +53,22 @@ class RangedPassage(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#getVersification()
-     */
     override fun getVersification(): Versification {
         return v11n
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#isWhole()
-     */
     override fun isWhole(): Boolean {
         return store.all { it.isWhole() }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#countVerses()
-     */
     override fun countVerses(): Int {
         return store.sumOf { it.getCardinality() }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#hasRanges(org.crosswire.ksword.passage.RestrictionType)
-     */
     override fun hasRanges(restrict: RestrictionType): Boolean {
         return countRanges(restrict) > 1
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#countRanges(org.crosswire.ksword.passage.RestrictionType)
-     */
     override fun countRanges(restrict: RestrictionType): Int {
         if (restrict == RestrictionType.NONE) {
             return store.size
@@ -99,32 +84,20 @@ class RangedPassage(
         return count
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#trimVerses(int)
-     */
     override fun trimVerses(count: Int): Passage? {
         throw UnsupportedOperationException("trimVerses not implemented")
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#trimRanges(int, org.crosswire.ksword.passage.RestrictionType)
-     */
     override fun trimRanges(count: Int, restrict: RestrictionType?): Passage? {
         throw UnsupportedOperationException("trimRanges not implemented")
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#booksInPassage()
-     */
     override fun booksInPassage(): Int {
         val books = store.map { it.start.book }.toSet()
         return books.size
     }
 
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#rangeIterator(org.crosswire.ksword.passage.RestrictionType)
-     */
     override fun rangeIterator(restrict: RestrictionType): Iterator<VerseRange> {
         if (restrict == RestrictionType.NONE) {
             return store.iterator()
@@ -134,9 +107,6 @@ class RangedPassage(
         return VerseRangeIterator(store.iterator(), restrict)
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#contains(org.crosswire.ksword.passage.Key)
-     */
     override fun contains(key: Key): Boolean {
         if (key is Verse) {
             return store.any { it.contains(key) }
@@ -161,9 +131,6 @@ class RangedPassage(
         return false
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#add(org.crosswire.ksword.passage.Key)
-     */
     override fun add(that: Key?) {
         if (that == null) {
             return
@@ -200,9 +167,6 @@ class RangedPassage(
         normalizeRanges()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#remove(org.crosswire.ksword.passage.Key)
-     */
     override fun remove(that: Key?) {
         if (that == null) {
             return
@@ -251,9 +215,6 @@ class RangedPassage(
         normalizeRanges()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#containsAll(org.crosswire.ksword.passage.Passage)
-     */
     override fun containsAll(that: Passage?): Boolean {
         if (that == null) {
             return false
@@ -261,9 +222,6 @@ class RangedPassage(
         return contains(that as Key)
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#iterator()
-     */
     override fun iterator(): Iterator<Key> = iterator {
         store.forEach { range ->
             repeat(range.getCardinality()) { offset ->
@@ -272,23 +230,14 @@ class RangedPassage(
         }
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#isEmpty()
-     */
     override fun isEmpty(): Boolean {
         return store.isEmpty()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#clear()
-     */
     override fun clear() {
         store.clear()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#indexOf(org.crosswire.ksword.passage.Key)
-     */
     override fun indexOf(that: Key): Int {
         // Optimized implementation for RangedPassage
         if (that is Verse) {
@@ -303,9 +252,6 @@ class RangedPassage(
         return -1
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Passage#getOverview()
-     */
     override val overview: String
         get() {
             val verses = countVerses()

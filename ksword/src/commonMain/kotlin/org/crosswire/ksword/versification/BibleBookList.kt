@@ -153,11 +153,4 @@ internal class BibleBookList(val books: Array<BibleBook>) : Iterable<BibleBook> 
             bookMap[books[i].ordinal] = i
         }
     }
-
-    companion object {
-        /**
-         * Serialization ID
-         */
-        private const val serialVersionUID = -2681289798451902815L
-    }
 }

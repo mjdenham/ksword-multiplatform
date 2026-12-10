@@ -112,9 +112,4 @@ internal object SystemDefault {
         BibleBook.ZECH,
         BibleBook.MAL,
     )
-
-    /**
-     * Serialization ID
-     */
-    private const val serialVersionUID = -921273257871599555L
 }

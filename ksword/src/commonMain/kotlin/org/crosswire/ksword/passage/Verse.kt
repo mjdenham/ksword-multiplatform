@@ -161,9 +161,6 @@ class Verse : VerseKey<Verse> {
         return subIdentifier == null || subIdentifier!!.length == 0
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.VerseKey#getWhole()
-     */
     override fun getWhole(): Verse {
         if (isWhole()) {
             return this
@@ -185,9 +182,6 @@ class Verse : VerseKey<Verse> {
     internal fun getName(base: Key?, language: Locale?): String =
         if (language == null) getName(base) else doGetName(base as? Verse, language)
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getName(org.crosswire.ksword.passage.Key)
-     */
     override fun getName(base: Key?): String {
         if (base != null && base !is Verse) {
             return getName()
@@ -276,9 +270,6 @@ class Verse : VerseKey<Verse> {
         return 31 * result + (subIdentifier?.hashCode() ?: 0)
     }
 
-    /* (non-Javadoc)
-     * @see Comparable#compareTo(Object)
-     */
     override fun compareTo(other: Key): Int {
         return this.ordinal - (other as Verse).ordinal
     }
@@ -319,9 +310,6 @@ class Verse : VerseKey<Verse> {
     }
 
     val parent: Key?
-        /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getParent()
-     */
         get() = null
 
     /**
@@ -370,113 +358,44 @@ class Verse : VerseKey<Verse> {
         return if (verse != 0) verse.toString() else ""
     }
 
-//    /**
-//     * Write out the object to the given ObjectOutputStream
-//     *
-//     * @param out
-//     * The stream to write our state to
-//     * @throws IOException
-//     * if the read fails
-//     * @serialData Write the ordinal number of this verse
-//     */
-//    private fun writeObject(out: ObjectOutputStream) {
-//        out.defaultWriteObject()
-//        out.writeUTF(v11n.name)
-//    }
-//
-//    /**
-//     * Write out the object to the given ObjectOutputStream
-//     *
-//     * @param in
-//     * The stream to read our state from
-//     * @throws IOException
-//     * if the read fails
-//     * @throws ClassNotFoundException
-//     * If the read data is incorrect
-//     * @serialData Write the ordinal number of this verse
-//     */
-//    private fun readObject(`in`: java.io.ObjectInputStream) {
-//        `in`.defaultReadObject()
-//        val v11nName: String = `in`.readUTF()
-//        v11n = Versifications.getVersification(v11nName)
-//        val decoded: Verse = v11n.decodeOrdinal(ordinal)
-//
-//        this.book = decoded.book
-//        this.chapter = decoded.chapter
-//        this.verse = decoded.verse
-//    }
-
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#canHaveChildren()
-     */
     override fun canHaveChildren(): Boolean {
         return false
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getChildCount()
-     */
     override fun getChildCount(): Int {
         return 0
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#getCardinality()
-     */
     override fun getCardinality(): Int {
         return 1
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#isEmpty()
-     */
     override fun isEmpty(): Boolean {
         return false
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#contains(org.crosswire.ksword.passage.Key)
-     */
     override fun contains(key: Key): Boolean {
         return this == key
     }
 
-    /* (non-Javadoc)
-     * @see Iterable#iterator()
-     */
     override fun iterator(): Iterator<Key> = listOf<Key>(this).iterator()
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#addAll(org.crosswire.ksword.passage.Key)
-     */
     override fun addAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#removeAll(org.crosswire.ksword.passage.Key)
-     */
     override fun removeAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#retainAll(org.crosswire.ksword.passage.Key)
-     */
     override fun retainAll(key: Key) {
         throw UnsupportedOperationException()
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#clear()
-     */
     override fun clear() {
         // do nothing
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#get(int)
-     */
     override fun get(index: Int): Key? {
         if (index == 0) {
             return this
@@ -484,9 +403,6 @@ class Verse : VerseKey<Verse> {
         return null
     }
 
-    /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#indexOf(org.crosswire.ksword.passage.Key)
-     */
     override fun indexOf(that: Key): Int {
         if (this == that) {
             return 0
@@ -590,9 +506,6 @@ class Verse : VerseKey<Verse> {
             }
         }
 
-        /* (non-Javadoc)
-     * @see org.crosswire.ksword.passage.Key#blur(int, org.crosswire.ksword.passage.RestrictionType)
-     */
         //    public void blur(int by, RestrictionType restrict) {
         //        throw new UnsupportedOperationException();
         //    }
@@ -624,9 +537,5 @@ class Verse : VerseKey<Verse> {
             Verse(Versifications.defaultVersification, BibleBook.JOHN, 1, 1)
 
         //    private static final Logger log = LoggerFactory.getLogger(Verse.class);
-        /**
-         * To make serialization work across new versions
-         */
-        private const val serialVersionUID = -4033921076023185171L
     }
 }

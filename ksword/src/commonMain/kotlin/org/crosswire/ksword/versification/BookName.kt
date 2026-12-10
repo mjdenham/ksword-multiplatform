@@ -94,20 +94,10 @@ class BookName(
         return false
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#hashCode()
-     */
     override fun hashCode(): Int {
         return book.hashCode()
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#equals(java.lang.Object)
-     */
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true
@@ -124,11 +114,6 @@ class BookName(
         return book == other.book
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#toString()
-     */
     override fun toString(): String {
         return preferredName
     }
