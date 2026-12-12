@@ -4,6 +4,40 @@ All notable changes to KSword are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/) — while at `0.x`, breaking changes ship in minor releases.
 
+## [0.10.0] — 2026-12-12
+
+### Added
+
+- **`Verse.getName(language)` and `VerseRange.getName(language)`** name a reference with its books in
+  a given language, for text that must not follow the reader's own language, such as speech.
+  `BibleNames.getLongNameInLocale` sits beside `getPreferredNameInLocale`.
+- **`findLocale` accepts `in`, `iw`, `fil` and `no`**, the other codes devices use for Indonesian,
+  Hebrew, Filipino and Norwegian. They no longer fall back to unknown.
+
+### Changed
+
+- **`install(bookInitials)` replaces an installed copy itself**, and deletes the old copy only once
+  the download has succeeded. An empty download throws instead of being skipped silently.
+- **A module with no `Encoding` is read as Windows-1252**, as SWORD and JSword do. Text that is
+  valid UTF-8 is still read as UTF-8.
+- **DRC is read as OSIS.** Its conf has no `SourceType`, but its text holds OSIS chapter
+  milestones. A conf that states a `SourceType` still wins.
+
+### Fixed
+
+- **Verse 0 of a one-chapter book is named by the book alone.** Philemon 1:0 was "Philemon 0" and
+  is now "Philemon".
+- **A conf value keeps its equals signs.** The key ends at the first `=`, so a URL with a query is
+  no longer lost.
+- **A converted range runs to the last part of a split end verse.** Synodal Ps.49.1 is KJV Ps.50.0
+  and Ps.50.1, and the range took only the first.
+
+### Removed
+
+- **Leftovers from the Java port**: the `serialVersionUID` constants, commented-out Java
+  serialization code and "non-Javadoc" comments. The companion objects of `NoSuchVerseException`,
+  `NoSuchKeyException` and `BibleBookList` held only that constant and are gone too.
+
 ## [0.9.0] — 2026-11-21
 
 ### Added
