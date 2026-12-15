@@ -1,5 +1,6 @@
 package org.crosswire.ksword.book.install.sword
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path.Companion.toPath
@@ -10,6 +11,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class HttpsSwordInstallerTest {
@@ -61,5 +63,25 @@ class HttpsSwordInstallerTest {
         broken.loadBookList()
 
         assertEquals(cachedBooks, broken.getBooks().map { it.initials }.sorted())
+    }
+
+    @Test
+    fun cancelledRefreshIsTriedAgainOnTheNextLoad() = runTest {
+        val urls = SwordInstallerFactory.TAP_BIBLE_INSTALLER_URLS.copy(name = "CancelTest")
+        HttpsSwordInstaller(urls).loadBookList()
+        val catalogFile = SwordBookPath.catalogDir.resolve("CancelTest").resolve(AbstractSwordInstaller.FILE_LIST_GZ)
+        assertTrue(catalogFile.toFile().setLastModified(System.currentTimeMillis() - 30L * 24 * 60 * 60 * 1000))
+
+        var refreshes = 0
+        val cancelled = object : AbstractSwordInstaller(urls) {
+            override suspend fun refreshBookListFromServer() {
+                refreshes++
+                throw CancellationException("caller went away")
+            }
+        }
+        assertFailsWith<CancellationException> { cancelled.loadBookList() }
+        assertFailsWith<CancellationException> { cancelled.loadBookList() }
+
+        assertEquals(2, refreshes)
     }
 }

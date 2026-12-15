@@ -2,6 +2,7 @@ package org.crosswire.ksword.book.install.sword
 
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.http.URLProtocol
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -107,6 +108,8 @@ abstract class AbstractSwordInstaller(val installerUrls: InstallerUrls) : Instal
                 // Best-effort refresh: fall back to the (usable) cached copy if we're offline.
                 try {
                     refreshBookListFromServer()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     Log.w("Catalog refresh failed for ${installerUrls.name}, using cached copy: ${e.message}")
                 }
