@@ -1,5 +1,6 @@
 package org.crosswire.ksword.book.install.sword
 
+import org.crosswire.common.util.runSuspendCatching
 import org.crosswire.ksword.book.BookException
 
 class SwordInstallerFactory {
@@ -31,7 +32,7 @@ class SwordInstallerFactory {
         // (IBT, eBible) could never be installed.
         // TapBible first: our own modules win any (future) initials collision with other repos.
         listOf(tapBibleInstaller, crosswireInstaller, andBibleInstaller, lockmanInstaller, ibtInstaller, ebibleInstaller).forEach { installer ->
-            val books = runCatching { installer.getBooks() }.getOrDefault(emptyList())
+            val books = runSuspendCatching { installer.getBooks() }.getOrDefault(emptyList())
             if (books.find { it.initials == initials } != null) {
                 return installer
             }
